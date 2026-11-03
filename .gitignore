@@ -1,31 +1,15 @@
-
-# Python virtual environment
-.venv/
-venv/
-
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Testing
+.venv/
 .pytest_cache/
-.coverage
-htmlcov/
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+.next/
+out/
 
-# IDE and editor
-.vscode/
-.idea/
-
-# Logs
-*.log
-logs/
-
-# OS files
+# OS / IDE
 .DS_Store
-Thumbs.db
