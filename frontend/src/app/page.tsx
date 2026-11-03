@@ -378,7 +378,7 @@ export default function GridOptimaDashboard() {
                   step={20}
                   value={stepDelayMs}
                   onChange={(e) => setStepDelayMs(Number(e.target.value))}
-                  className="w-full accent-volt cursor-pointer"
+                  className="w-full accent-indigo-400 cursor-pointer"
                 />
               </div>
 
@@ -722,7 +722,7 @@ export default function GridOptimaDashboard() {
                         max={12}
                         value={formAgents}
                         onChange={(e) => setFormAgents(Number(e.target.value))}
-                        className="w-full accent-volt cursor-pointer"
+                        className="w-full accent-indigo-400 cursor-pointer"
                       />
                     </div>
 
@@ -738,7 +738,7 @@ export default function GridOptimaDashboard() {
                         step={0.01}
                         value={formNoise}
                         onChange={(e) => setFormNoise(Number(e.target.value))}
-                        className="w-full accent-cyan cursor-pointer"
+                        className="w-full accent-sky-400 cursor-pointer"
                       />
                     </div>
                   </div>

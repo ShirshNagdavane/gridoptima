@@ -14,17 +14,17 @@ const config: Config = {
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       colors: {
-        obsidian: "#06070B",   // Deep Linear/Vercel midnight background
-        carbon: "#0D1017",     // Elevated frosted slate card surface
-        panel: "#141824",      // Interactive element surface
-        volt: "#818CF8",       // Electric Indigo-Violet primary accent
-        cyan: "#38BDF8",       // Sky-Cyan secondary telemetry accent
-        amber: "#FBBF24",      // Warm Solar Gold accent
-        crimson: "#FB7185",    // Soft Coral-Rose baseline spike
+        obsidian: "#07080D",
+        carbon: "#0E111A",
+        panel: "#151926",
+        volt: "#818CF8",     // Electric Indigo (Primary)
+        cyan: "#38BDF8",     // Sky Blue (Secondary)
+        amber: "#F59E0B",    // Solar Amber (Tariff/Warning)
+        crimson: "#F43F5E",  // Rose Crimson (Baseline Spike)
       },
       boxShadow: {
-        "volt-glow": "0 0 30px -4px rgba(129, 140, 248, 0.32)",
-        "cyan-glow": "0 0 30px -4px rgba(56, 189, 248, 0.28)",
+        "volt-glow": "0 0 28px -4px rgba(129, 140, 248, 0.38)",
+        "cyan-glow": "0 0 28px -4px rgba(56, 189, 248, 0.30)",
       },
     },
   },
