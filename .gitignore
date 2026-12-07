@@ -13,3 +13,5 @@ out/
 
 # OS / IDE
 .DS_Store
+.env
+.env*.local
