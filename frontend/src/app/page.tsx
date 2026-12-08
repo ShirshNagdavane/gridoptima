@@ -40,10 +40,12 @@ import {
   TrainingCurvesPayload,
 } from "@/types/grid";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-const WS_BASE =
-  process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8000";
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
+const WS_BASE = (
+  process.env.NEXT_PUBLIC_WS_URL || "wss://gridoptima-212q.onrender.com"
+).replace(/\/+$/, "");
 
 type ActiveTab = "live_grid" | "agent_panel" | "results" | "scenario_form";
 
