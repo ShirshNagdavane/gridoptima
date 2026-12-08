@@ -109,16 +109,31 @@ class AppState:
         self.ws_subscribers: Dict[str, List[ asyncio.Queue[Dict[str, Any]] ]] = {}
 
     def load_models(self) -> None:
-        mappo_ckpt = Path("backend/data/checkpoints/mappo_best.pt")
-        ippo_ckpt = Path("backend/data/checkpoints/ippo_baseline.pt")
+        mappo_ckpt = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "checkpoints"
+            / "mappo_best.pt"
+        )
+        ippo_ckpt = (
+            Path(__file__).resolve().parents[1]
+            / "data"
+            / "checkpoints"
+            / "ippo_baseline.pt"
+        )
 
         if mappo_ckpt.exists():
             mappo = MAPPOPolicy.load(mappo_ckpt, device="cpu")
             self.policies["mappo"] = ScalablePolicyAdapter(mappo)
             logger.info("Loaded trained MAPPO checkpoint from %s", mappo_ckpt)
         else:
-            logger.warning("MAPPO checkpoint not found at %s; initializing default weights", mappo_ckpt)
-            default_mappo = MAPPOPolicy(agent_ids=["der_0", "der_1", "der_2", "der_3"])
+            logger.warning(
+                "MAPPO checkpoint not found at %s; initializing default weights",
+                mappo_ckpt,
+            )
+            default_mappo = MAPPOPolicy(
+                agent_ids=["der_0", "der_1", "der_2", "der_3"]
+            )
             self.policies["mappo"] = ScalablePolicyAdapter(default_mappo)
 
         if ippo_ckpt.exists():
@@ -126,7 +141,9 @@ class AppState:
             self.policies["independent_ppo"] = ScalablePolicyAdapter(ippo)
             logger.info("Loaded trained IPPO checkpoint from %s", ippo_ckpt)
         else:
-            default_ippo = IPPOPolicy(agent_ids=["der_0", "der_1", "der_2", "der_3"])
+            default_ippo = IPPOPolicy(
+                agent_ids=["der_0", "der_1", "der_2", "der_3"]
+            )
             self.policies["independent_ppo"] = ScalablePolicyAdapter(default_ippo)
 
     def seed_default_scenarios(self) -> None:
@@ -502,7 +519,7 @@ async def compare_rl_vs_baselines(
     If scenario_id is omitted and precomputed `evaluation_comparison.json` exists,
     serves the cached benchmark immediately; otherwise runs live evaluation on the scenario.
     """
-    eval_file = Path("backend/data/results/evaluation_comparison.json")
+    eval_file = Path(__file__).resolve().parents[1] / "data" / "results" / "evaluation_comparison.json"
     if scenario_id is None and eval_file.exists():
         with eval_file.open("r", encoding="utf-8") as f:
             return {"source": "cached_benchmark", "results": json.load(f)}
@@ -536,7 +553,7 @@ async def compare_rl_vs_baselines(
 
 @app.get("/api/training-curves")
 async def get_training_curves() -> Dict[str, Any]:
-    curves_file = Path("backend/data/results/training_curves.json")
+    curves_file = Path(__file__).resolve().parents[1] / "data" / "results" / "training_curves.json"
     if not curves_file.exists():
         raise HTTPException(
             status_code=404,
