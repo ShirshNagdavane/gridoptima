@@ -208,6 +208,9 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health_check():
+    return {"status": "ok"}
 
 app.add_middleware(
     CORSMiddleware,
